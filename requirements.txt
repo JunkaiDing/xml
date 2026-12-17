@@ -1,0 +1,2 @@
+redis==5.2.1
+defusedxml==0.7.1

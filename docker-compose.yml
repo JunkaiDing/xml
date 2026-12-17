@@ -1,0 +1,18 @@
+services:
+  redis:
+    image: redis:7-alpine
+    # No host port published: only the app container reaches Redis.
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  app:
+    build: .
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+    depends_on:
+      redis:
+        condition: service_healthy
